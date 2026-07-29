@@ -1,11 +1,20 @@
 from proctap import ProcessAudioCapture 
 import numpy as np
-import psutil
+import psutil as ps
 import pygame
 from proctap.contrib import AudioAnalyzer
 import time
 
-PID = 24168 #currently ever changing
+PID = None
+
+for proc in ps.process_iter(['name','pid','cmdline']):
+    if proc.info['cmdline'] == ['Spotify.exe']:
+        PID = proc.info['pid']
+        # print(proc.info)
+        # print(f"THE HOLY PID IS {proc.info['pid']}")
+
+# print(f'PID = {PID}')
+
 WIDTH , HEIGHT = 1280, 720
 FFT_SIZE = 2048
 FFT_NORM = 21 * np.log10(FFT_SIZE/4)
@@ -56,6 +65,7 @@ def main():
     fullscreen = False
     clock = pygame.time.Clock()
     pygame.display.set_caption("Audio visualizer")
+
     running = True
     try:
         while running:
@@ -72,12 +82,13 @@ def main():
                         else:
                             screen = pygame.display.set_mode((WIDTH, HEIGHT))
 
+            # optimizes memory usage by killing unneeded calculations
             if analyzer.rms_db == -200:
                 time.sleep(0.25)
                 continue
 
             spectrum = analyzer.spectrum
-            print(analyzer.rms_db)
+            # print(analyzer.rms_db)
             width = screen.get_width()
             height = screen.get_height()
             screen.fill((5, 5, 5))
