@@ -20,7 +20,7 @@ FFT_SIZE = 2048
 FFT_NORM = 21 * np.log10(FFT_SIZE/4)
 WIDTH_RATIO = 0.35
 FPS = 75
-N_BARS = 48                
+N_BARS = 24                
 BAR_GAP = 2               
 MIN_FREQ, MAX_FREQ = 20, 20000
 
@@ -67,6 +67,11 @@ def main():
     pygame.display.set_caption("Audio visualizer")
 
     running = True
+
+    color_cycle = ((0, 160, 255), (255, 0, 0), (0, 0, 255))
+    color_index = 0
+    color = color_cycle[color_index]
+
     try:
         while running:
             for event in pygame.event.get():
@@ -81,12 +86,13 @@ def main():
                             screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
                         else:
                             screen = pygame.display.set_mode((WIDTH, HEIGHT))
-
+                    elif event.key == pygame.K_RIGHT:
+                        color_index = (color_index + 1) % len(color_cycle)
+                        color = color_cycle[color_index]
             # optimizes memory usage by killing unneeded calculations
             if analyzer.rms_db == -200:
                 time.sleep(0.25)
                 continue
-
             spectrum = analyzer.spectrum
             # print(analyzer.rms_db)
             width = screen.get_width()
@@ -110,7 +116,7 @@ def main():
                 x = i * (bar_w + BAR_GAP)
                 rect = pygame.Rect(int(x), bars_bottom - h, int(bar_w), h)
 
-                color = (0, 160, 255)
+                # color = (0, 160, 255)
 
                 pygame.draw.rect(screen, color, rect)
 
