@@ -1,7 +1,9 @@
-I recommend running: `Get-CimInstance Win32_Process -Filter "name = 'Spotify.exe'" | Select-Object ProcessId, CommandLine`
+# AudioVis
+This collection of code was developed to add a decent looking 'sound equalizer' visualizer. Developed primarily for Spotify users. 
 
-Gathers PID of spotify -> use PID of spotify.exe witin main.py
+## Pre-reqs:
 
-NOTE: The PID always changes, will fix this in another version. 
+- Advised to use a virtual enviroment of your liking
+- Have Spotify desktop application running
+- Install dependent libraries: `pip install -r requirements.txt`
 
-To install dependent libraries: `pip install -r requirements.txt`
