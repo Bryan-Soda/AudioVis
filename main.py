@@ -7,7 +7,7 @@ import time
 
 PID = None
 
-for proc in ps.process_iter(['name','pid','cmdline']):
+for proc in ps.process_iter(['pid','cmdline']):
     if proc.info['cmdline'] == ['Spotify.exe']:
         PID = proc.info['pid']
         # print(proc.info)
@@ -19,16 +19,18 @@ WIDTH , HEIGHT = 1280, 720
 FFT_SIZE = 2048
 FFT_NORM = 21 * np.log10(FFT_SIZE/4)
 WIDTH_RATIO = 0.35
-FPS = 75
+FPS = 60
 N_BARS = 24                
 BAR_GAP = 2               
 MIN_FREQ, MAX_FREQ = 20, 20000
 RISE_SPEED = 0.4
 FALL_SPEED = 0.12
- 
+
+analyzer = AudioAnalyzer(sample_rate=48000, fft_size=FFT_SIZE)
+
 def make_log_bin_edges(freqs, n_bars, min_freq, max_freq):
     edges_hz = np.logspace(np.log10(min_freq), np.log10(max_freq), n_bars + 1)
-    edges_idx = [int(np.searchsorted(freqs, f)) for f in edges_hz]
+    edges_idx = np.searchsorted(freqs, edges_hz)
 
     # force strictly increasing so no bin is ever empty
     for i in range(1, len(edges_idx)):
@@ -42,16 +44,14 @@ def bar_levels(spectrum, bin_edges):
     for i in range(len(bin_edges) - 1):
         lo, hi = bin_edges[i], bin_edges[i + 1]
         if hi > lo:
-            levels.append(float(np.mean(spectrum[lo:hi])))
+            levels.append(np.mean(spectrum[lo:hi]))
         else:
             levels.append(-80.0)
     return levels
 
-analyzer = AudioAnalyzer(sample_rate=48000, fft_size=FFT_SIZE)
 
 def on_audio(pcm: bytes, frames: int):
     analyzer.process_audio(pcm)
- 
  
 def db_to_unit(db, min_db = -80.0, max_db = 0.0):
     return float(np.clip((db - min_db) / (max_db - min_db), 0.0, 1.0))
