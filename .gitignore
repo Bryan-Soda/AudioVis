@@ -2,3 +2,4 @@
 test.py
 .env
 .cache
+__pycache__
