@@ -13,15 +13,20 @@ sp = spotipy.Spotify(client_credentials_manager=SpotifyOAuth(
     scope="user-read-currently-playing"
 ))
 
-track = sp.current_user_playing_track()
+playing_track = sp.current_user_playing_track()
 
-if track is not None:
-    song = track['item']
+if playing_track is not None:
+    song = playing_track['item']
     album = song['album']
+    artist = album['artists'][0]
     # with open('output.txt' , 'a') as f:
     #     print(song, file=f)
-    print(song['album']['artists'])
+    # print(song['album']['artists'][0]['name'])
+    print(f"Now playing {song['name']} by {artist['name']}")
+else:
+    print("Music is currently not playing!")
     
+        
         
     
 
