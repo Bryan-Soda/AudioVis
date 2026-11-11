@@ -50,7 +50,7 @@ def bar_levels(spectrum, bin_edges):
     return levels
 
 
-def on_audio(pcm: bytes, frames: int):
+def on_audio(pcm, frames):
     analyzer.process_audio(pcm)
  
 def db_to_unit(db, min_db = -80.0, max_db = 0.0):
@@ -150,4 +150,4 @@ def main():
         pygame.quit()
 
 if __name__ == "__main__":
-    main()
+    main()   
